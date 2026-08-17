@@ -1,0 +1,35 @@
+public class AssignmentP1 {
+
+    public static void main(String[] args) {
+       
+        
+        String input1 = " temp_John_user ";
+        System.out.println("Input : \"" + input1 + "\"");
+        System.out.println("Output: \"" + processString(input1) + "\"\n");
+
+        String input2 = " ADMIN ";
+        System.out.println("Input : \"" + input2 + "\"");
+        System.out.println("Output: \"" + processString(input2) + "\"\n");
+
+        String input3 = "       ";
+        System.out.println("Input : \"" + input3 + "\"");
+        System.out.println("Output: \"" + processString(input3) + "\"\n");
+    }
+
+    public static String processString(String input) {
+        String cleaned = input.strip(); 
+        if (cleaned.isEmpty()) {
+            return "EMPTY_STRING";
+        }
+        if (cleaned.equalsIgnoreCase("admin")) {
+            return "RESERVED_WORD";
+        }
+        String processed = cleaned.replace("_", " ");
+        String lowerProcessed = processed.toLowerCase();
+        if (lowerProcessed.startsWith("temp") && lowerProcessed.endsWith("user")) {
+           
+            processed = processed.concat("_FLAGGED");
+        }
+        return processed;
+    }
+}
